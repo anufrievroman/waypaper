@@ -1,3 +1,43 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "waypaper"
+dynamic = ["version"]
+description = "GUI wallpaper setter for Wayland"
+readme = "README.md"
+authors = [{ name = "Roman Anufriev", email = "anufriev.roman@protonmail.com" }]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">3.10"
+dependencies = [
+    "PyGObject",
+    "platformdirs",
+    "Pillow",
+    "imageio",
+    "imageio-ffmpeg",
+    "screeninfo",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/anufrievroman/waypaper"
+
+[project.scripts]
+waypaperd = "waypaper.waypaperd:main"
+
+[project.gui-scripts]
+waypaper = "waypaper.__main__:run"
+
+[tool.setuptools.dynamic]
+version = { attr = "waypaper.__main__.__version__" }

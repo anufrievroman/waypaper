@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2023-2026 Roman Anufriev and Waypaper contributors
+
 """Regression tests for seek_and_destroy missing-PID edge cases.
 
 Ensures seek_and_destroy exits silently and skips the subprocess execution

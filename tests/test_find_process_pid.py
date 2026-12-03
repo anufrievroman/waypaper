@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2023-2026 Roman Anufriev and Waypaper contributors
+
 """Tests for find_process_pid behavior contract.
 
 Covers the refactor from `ps aux | python parse` (slow, large output) to

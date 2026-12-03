@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2023-2026 Roman Anufriev and Waypaper contributors
+
 """Module that contains lists of possible options used in the application"""
 import json
 import subprocess

@@ -110,6 +110,10 @@ Feel free to propose PR and suggest the improvements. I'll appreciate help with 
 - For big changes, please open an issue first to discuss, otherwise PR might be declined.
 - If the changes involve hundreds of lines of code, probably something is wrong. Most things can be done with small adjustments.
 
+## License
+
+Waypaper is free software, licensed under the [GNU General Public License](LICENSE), version 3 or (at your option) any later version (`GPL-3.0-or-later`).
+
 ## Support
 
 I am not a professional developer and work on open-source projects in my free time. If you'd like to support the development, consider donations via:

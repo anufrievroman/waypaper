@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2023-2026 Roman Anufriev and Waypaper contributors
+
 """Module with some of the common functions, like file and image operations"""
 
 import os

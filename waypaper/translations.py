@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2023-2026 Roman Anufriev and Waypaper contributors
+
 """
 Module with translations into various languages.
 To add a new language, add a new class, and update the load_language() function.

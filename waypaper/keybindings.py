@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2023-2026 Roman Anufriev and Waypaper contributors
+
 """This module controls custom keybindings, provides the defaults, and loads alternatives from the file"""
 
 import gi
