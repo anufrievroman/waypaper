@@ -209,6 +209,29 @@ class App(Gtk.Window):
         self.mpv_sound_toggle.connect("toggled", self.on_mpv_sound_toggled)
         self.mpv_sound_toggle.set_tooltip_text(self.txt.tip_mpv_sound)
 
+        # Create mpvpaper auto-pause menu:
+        self.mpv_auto_pause_menu = Gtk.Menu()
+        auto_pause_choices = [
+            (self.txt.msg_auto_pause_off, False, ""),
+            (self.txt.msg_auto_pause_hidden, True, ""),
+            (self.txt.msg_auto_pause_fullscreen, True, "FULL"),
+            (self.txt.msg_auto_pause_maximized, True, "MAX"),
+        ]
+        group = None
+        for label, auto_pause, auto_mode in auto_pause_choices:
+            item = Gtk.RadioMenuItem.new_with_label_from_widget(group, label)
+            group = item
+            item.set_active(
+                self.cf.mpvpaper_auto_pause == auto_pause
+                and (not auto_pause or self.cf.mpvpaper_auto_mode == auto_mode)
+            )
+            item.connect("toggled", self.on_mpv_auto_pause_selected, auto_pause, auto_mode)
+            self.mpv_auto_pause_menu.append(item)
+        self.mpv_auto_pause_menu.show_all()
+        self.mpv_auto_pause_button = Gtk.Button(label=self.txt.msg_auto_pause)
+        self.mpv_auto_pause_button.connect("clicked", self.on_mpv_auto_pause_button_clicked)
+        self.mpv_auto_pause_button.set_tooltip_text(self.txt.tip_mpv_auto_pause)
+
         # Hyprpaper restast button:
         self.hyprpaper_restart = Gtk.Button(label=self.txt.msg_hyprpaper_restart)
         self.hyprpaper_restart.connect("clicked", self.on_hyprland_restart)
@@ -620,11 +643,13 @@ class App(Gtk.Window):
         self.options_box.remove(self.mpv_stop_button)
         self.options_box.remove(self.mpv_pause_button)
         self.options_box.remove(self.mpv_sound_toggle)
+        self.options_box.remove(self.mpv_auto_pause_button)
         if self.cf.backend == "mpvpaper":
             self.mpv_stop_button.set_tooltip_text(self.txt.tip_mpv_stop)
             self.options_box.pack_end(self.mpv_stop_button, False, False, 0)
             self.options_box.pack_end(self.mpv_pause_button, False, False, 0)
             self.options_box.pack_end(self.mpv_sound_toggle, False, False, 0)
+            self.options_box.pack_end(self.mpv_auto_pause_button, False, False, 0)
         elif self.cf.backend == "gslapper":
             self.mpv_stop_button.set_tooltip_text(self.txt.msg_stop)
             self.options_box.pack_end(self.mpv_stop_button, False, False, 0)
@@ -995,6 +1020,19 @@ class App(Gtk.Window):
                     self.cf.selected_monitor,
                 ),
             ).start()
+
+
+    def on_mpv_auto_pause_button_clicked(self, widget) -> None:
+        self.mpv_auto_pause_menu.popup_at_widget(widget, Gdk.Gravity.NORTH, Gdk.Gravity.SOUTH, None)
+
+
+    def on_mpv_auto_pause_selected(self, item, auto_pause, auto_mode) -> None:
+        """Set mpvpaper auto-pause mode, applied when mpvpaper next starts"""
+        if not item.get_active():
+            return
+        self.cf.mpvpaper_auto_pause = auto_pause
+        self.cf.mpvpaper_auto_mode = auto_mode
+        self.cf.save()
 
 
     def on_include_subfolders_toggled(self, toggle) -> None:
