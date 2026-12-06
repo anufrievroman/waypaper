@@ -227,6 +227,11 @@ class Config:
         """
         if not self.selected_wallpaper:
             return
+        # Keep monitors and wallpapers paired by index. A fresh config has
+        # monitors ["All"] but no wallpapers, so drop entries without a partner:
+        paired = min(len(self.monitors), len(self.wallpapers))
+        self.monitors = self.monitors[:paired]
+        self.wallpapers = self.wallpapers[:paired]
         if self.selected_monitor == "All":
             self.monitors = [self.selected_monitor]
             self.wallpapers = [self.selected_wallpaper]
