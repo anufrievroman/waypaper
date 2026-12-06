@@ -462,6 +462,7 @@ class GSlapperUITests(unittest.TestCase):
             mpv_stop_button=MagicMock(),
             mpv_pause_button=MagicMock(),
             mpv_sound_toggle=MagicMock(),
+            mpv_auto_pause_button=MagicMock(),
         )
 
         App.mpv_options_display(window)
@@ -469,6 +470,10 @@ class GSlapperUITests(unittest.TestCase):
         window.mpv_stop_button.set_tooltip_text.assert_called_with("Stop all")
         self.assertIn(
             call(window.mpv_pause_button, False, False, 0),
+            window.options_box.pack_end.call_args_list,
+        )
+        self.assertNotIn(
+            call(window.mpv_auto_pause_button, False, False, 0),
             window.options_box.pack_end.call_args_list,
         )
 

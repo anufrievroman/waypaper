@@ -40,6 +40,8 @@ class Config:
         self.awww_namespace = "All"
         self.mpvpaper_sound = False
         self.mpvpaper_options = ""
+        self.mpvpaper_auto_pause = False
+        self.mpvpaper_auto_mode = ""
         self.lang = "en"
         self.monitors = [self.selected_monitor]
         self.wallpapers = []
@@ -122,6 +124,9 @@ class Config:
         self.awww_namespace = config.get("Settings", "awww_namespace", fallback=self.awww_namespace)
         self.mpvpaper_sound = config.getboolean("Settings", "mpvpaper_sound", fallback=self.mpvpaper_sound)
         self.mpvpaper_options = config.get("Settings", "mpvpaper_options", fallback=self.mpvpaper_options)
+        self.mpvpaper_auto_pause = config.getboolean("Settings", "mpvpaper_auto_pause", fallback=self.mpvpaper_auto_pause)
+        auto_mode = config.get("Settings", "mpvpaper_auto_mode", fallback=self.mpvpaper_auto_mode).strip().upper()
+        self.mpvpaper_auto_mode = auto_mode if auto_mode in ("FULL", "MAX") else ""
         self.number_of_columns = int(config.get("Settings", "number_of_columns", fallback=self.number_of_columns))
         self.lang = config.get("Settings", "language", fallback=self.lang)
         self.include_subfolders = config.getboolean("Settings", "subfolders", fallback=self.include_subfolders)
@@ -307,6 +312,8 @@ class Config:
         config.set("Settings", "awww_namespace", self.awww_namespace)
         config.set("Settings", "mpvpaper_sound", str(self.mpvpaper_sound))
         config.set("Settings", "mpvpaper_options", str(self.mpvpaper_options))
+        config.set("Settings", "mpvpaper_auto_pause", str(self.mpvpaper_auto_pause))
+        config.set("Settings", "mpvpaper_auto_mode", str(self.mpvpaper_auto_mode))
         config.set("Settings", "use_xdg_state", str(self.use_xdg_state))
         config.set("Settings", "stylesheet", str(self.style_file))
         config.set("Settings", "keybindings", self.shorten_path(self.keybindings_file))

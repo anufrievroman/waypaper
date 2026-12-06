@@ -356,6 +356,10 @@ def change_with_mpvpaper(image_path: Path, cf: Config, monitor: str):
     except subprocess.CalledProcessError:
         print("Detected no running mpvpaper, starting new mpvpaper process")
         command = ["mpvpaper", "--fork"]
+        if cf.mpvpaper_auto_pause:
+            command.append("--auto-pause")
+            if cf.mpvpaper_auto_mode:
+                command.extend(["--auto-mode", cf.mpvpaper_auto_mode])
         if cf.mpvpaper_sound:
             command.extend(["-o", f"input-ipc-server=/tmp/mpv-socket-{monitor} {cf.mpvpaper_options} loop {fill} --background-color='{cf.color}'"])
         else:
