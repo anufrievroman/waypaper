@@ -711,6 +711,9 @@ class App(Gtk.Window):
 
     def check_backends(self) -> None:
         """Before running the app, check which backends are installed or show the error"""
+        # No backend is needed if the user has set a custom command:
+        if self.cf.backend == "none" and self.cf.post_command:
+            return
         if len(self.cf.installed_backends) == 1:
             self.show_message(self.txt.err_backend)
             exit()
