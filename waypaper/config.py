@@ -104,7 +104,7 @@ class Config:
 
     def read(self) -> None:
         """Load data from the config.ini or use default if it does not exist"""
-        config = configparser.ConfigParser()
+        config = configparser.ConfigParser(interpolation=None)
         config.read(self.config_file, 'utf-8')
 
         # Read basic parameters:
@@ -164,7 +164,7 @@ class Config:
         if not self.use_xdg_state:
             return
 
-        state = configparser.ConfigParser()
+        state = configparser.ConfigParser(interpolation=None)
         state.read(self.state_file, 'utf-8')
 
         self.backend = state.get("State", "backend", fallback=self.backend)
@@ -240,7 +240,7 @@ class Config:
 
     def save_state_file(self) -> None:
         """Save some parameters to the state file"""
-        state = configparser.ConfigParser()
+        state = configparser.ConfigParser(interpolation=None)
         state.read(self.state_file)
         if not state.has_section("State"):
             state.add_section("State")
@@ -270,7 +270,7 @@ class Config:
         """Save current parameters to the configuration file"""
 
         # Write configuration to the file:
-        config = configparser.ConfigParser()
+        config = configparser.ConfigParser(interpolation=None)
         config.read(self.config_file)
         if not config.has_section("Settings"):
             config.add_section("Settings")
